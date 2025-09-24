@@ -1,0 +1,11 @@
+FactoryBot.define do
+  factory :patient do
+    first_name { Faker::Name.first_name }
+    last_name { Faker::Name.last_name }
+    middle_name { Faker::Name.middle_name }
+    birthday { Faker::Date.birthday(min_age: 18, max_age: 80) }
+    gender { ['male', 'female'].sample }
+    height { Faker::Number.between(from: 150, to: 200) }
+    weight { Faker::Number.decimal(l_digits: 2, r_digits: 1) }
+  end
+end
